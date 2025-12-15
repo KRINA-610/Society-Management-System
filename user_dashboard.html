@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+        }
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background-color: #1a73e8;
+            color: white;
+            position: fixed;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 20px;
+        }
+        .sidebar img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+        }
+        .sidebar button {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 5px;
+            background-color: #4285f4;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            text-align: left;
+            padding-left: 20px;
+        }
+        .sidebar button:hover {
+            background-color: #357ae8;
+        }
+        .content {
+            margin-left: 250px;
+            padding: 20px;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            flex-direction: column;
+            position: relative; /* To position Feedback & Sign Out buttons inside content */
+        }
+        .feedback-signout {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        .feedback-signout button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            background-color: #1a73e8;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .feedback-signout button:hover {
+            background-color: #357ae8;
+        }
+        .section-content {
+            width: 100%;
+            padding: 20px;
+            border: 1px solid #ddd;
+            background-color: #fff;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <!-- Use a different profile image URL -->
+    <img src="https://www.w3schools.com/w3images/avatar2.png" alt="Admin Photo">
+    <button onclick="loadContent('back')">Back</button>
+    <button onclick="loadContent('editProfile')">Edit Profile</button>
+    <button onclick="loadContent('maintenanceHistory')">Maintenance Payment History</button>
+    <button onclick="loadContent('complaintNotice')">Complaint & Notice</button>
+    <button onclick="loadContent('events')">Events</button>
+    <button onclick="loadContent('emergencyContacts')">Emergency Contacts</button>
+    <button onclick="loadContent('facilities')">Facilities</button>
+</div>
+
+<div class="content">
+    <h1>Welcome to  Dashboard</h1>
+    <div id="dynamicContent" class="section-content">
+        <!-- Dynamic content will be loaded here -->
+        <p>Select a section from the sidebar to view details.</p>
+    </div>
+
+    <!-- Feedback and Sign Out buttons positioned at top-right -->
+    <div class="feedback-signout">
+        <button onclick="location.href='feedback.php'">Feedback</button>
+        <button onclick="location.href='signout.html'">Sign Out</button>
+    </div>
+</div>
+
+<script>
+    function loadContent(section) {
+        const content = document.getElementById('dynamicContent');
+        let htmlContent = '';
+
+        switch(section) {
+            case 'back':
+                htmlContent = '<h2>Back</h2><p>Go back to the previous page or section.</p>';
+                break;
+            case 'editProfile':
+                htmlContent = '<h2>Edit Profile</h2><p>Manage and update your profile details here.</p>';
+                break;
+            case 'maintenanceHistory':
+                htmlContent = '<h2>Maintenance Payment History</h2><p>View the payment history for maintenance services.</p>';
+                break;
+            case 'complaintNotice':
+                htmlContent = '<h2>Complaint & Notice</h2><p>View and manage complaints and notices.</p>';
+                break;
+            case 'events':
+                htmlContent = '<h2>Events</h2><p>View upcoming events and related information.</p>';
+                break;
+            case 'emergencyContacts':
+                htmlContent = '<h2>Emergency Contacts</h2><p>Manage emergency contact details.</p>';
+                break;
+            case 'facilities':
+                htmlContent = '<h2>Facilities</h2><p>View and manage available facilities.</p>';
+                break;
+            default:
+                htmlContent = '<p>Select a valid section to view its content.</p>';
+        }
+
+        content.innerHTML = htmlContent;
+    }
+</script>
+
+</body>
+</html>
